@@ -35,3 +35,10 @@ Loop 10 {
 Sleep 2000
 Run(EnvGet("LOCALAPPDATA") "\Microsoft\WindowsApps\MSTeams_8wekyb3d8bbwe\ms-teams.exe")
 Mark("teams launched")
+
+; Warm gpg daemons and key db so the first git signing doesn't pay a cold-boot delay
+gpgBin := home "\scoop\apps\gpg4win\current\GnuPG\bin\"
+RunWait('"' gpgBin 'gpgconf.exe" --launch gpg-agent', , "Hide")
+RunWait('"' gpgBin 'gpgconf.exe" --launch keyboxd', , "Hide")
+RunWait('"' gpgBin 'gpg.exe" --list-secret-keys', , "Hide")
+Mark("gpg warmed")
